@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manpower Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ACCESS SELECTION -->
+  <div id="accessScreen" class="access-screen">
+    <div class="access-card">
+      <div class="brand-icon">MM</div>
+      <h1>MANPOWER MANAGEMENT</h1>
+      <p class="subtitle">Select how you want to proceed</p>
+
+      <button id="pinAccessBtn" class="access-btn primary">
+        <span>🔐</span>
+        <span>
+          <strong>Proceed with PIN</strong>
+          <small>Complete website access</small>
+        </span>
+      </button>
+
+      <button id="publicAccessBtn" class="access-btn secondary">
+        <span>👤</span>
+        <span>
+          <strong>Proceed without PIN</strong>
+          <small>Attendance & Vacation Status</small>
+        </span>
+      </button>
+
+      <p class="footer-text">MANPOWER MANAGEMENT SYSTEM</p>
+    </div>
+  </div>
+
+  <!-- PIN MODAL -->
+  <div id="pinModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closePinModal" class="close-btn">×</button>
+      <div class="brand-icon">MM</div>
+      <h2>Admin Access</h2>
+      <p>Enter your 4-digit PIN</p>
+
+      <input
+        type="password"
+        id="pinInput"
+        maxlength="4"
+        inputmode="numeric"
+        placeholder="••••"
+        autocomplete="off"
+      >
+
+      <p id="pinError" class="error-message"></p>
+      <button id="verifyPinBtn" class="main-btn">VERIFY PIN</button>
+    </div>
+  </div>
+
+  <!-- MAIN WEBSITE -->
+  <div id="app" class="app hidden">
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">MM</div>
+        <div>
+          <strong>MANPOWER</strong>
+          <small>MANAGEMENT SYSTEM</small>
+        </div>
+      </div>
+
+      
+<nav id="navigation">
+    <button class="nav-item active" data-page="dashboard">Dashboard</button>
+    <button class="nav-item admin-only" data-page="manpower">Manpower</button>
+    <button class="nav-item admin-only" data-page="staff">Staff List</button>
+    <button class="nav-item admin-only" data-page="labour">Labour</button>
+    <button class="nav-item admin-only" data-page="siteTracker">Site Tracker</button>
+    <button class="nav-item" data-page="attendance">Attendance</button>
+    <button class="nav-item" data-page="vacation">Vacation</button>
+</nav>
+      <div class="sidebar-bottom">
+        <span id="accessLabel">Employee Access</span>
+        <button id="exitBtn">Exit Website</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p>Manpower Management & Site Tracker</p>
+        </div>
+        <div class="topbar-right">
+          <span id="currentDate"></span>
+        </div>
+      </header>
+
+      <section id="pageContent" class="page-content">
+        <div class="loading">Loading data...</div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
